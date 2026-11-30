@@ -1,83 +1,26 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+  <html>
+  <head>
     <meta charset="UTF-8">
-    <title>Авторизация</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background: #f5f5f5;
-        }
-
-        .login {
-            text-align: center;
-        }
-
-        button {
-            padding: 15px 25px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="login">
-    <h1>Авторизация</h1>
-    <p>Войдите через GitHub</p>
-
-    <button onclick="login()">Войти через GitHub</button>
-    <button onclick="logout()">Выйти</button>
-    
-</div>
-
-<script>
-    const SUPABASE_URL = "https://nqxdudnqnkycrnuuqfdq.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_LGOkCcl5Vrj3hJUF0aYBzA_jbpbEy4D";
-
-    const supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
-    async function login() {
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: "github",
-            options: {
-                redirectTo: window.location.origin
-            }
-        });
-
-        if (error) {
-            alert("Ошибка: " + error.message);
-        }
-    }
-    async function logout() {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-            alert("Ошибка выхода: " + error.message);
-        } else {
-            alert("Вы вышли из аккаунта!");
-        }
-    }
-</script>
-
-</body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- заголовочный раздел на вкладке страницы -->
+    <title>теги</title>
+    <!-- путь к файлу стилей href="" - артирут -->
+    <link rel="stylesheet" href="styles/main.css">
+  </head>
+  <!-- в body создаем тект на сайте и тд -->
+  <body>
+    <!-- путь к картинкам теги (img  и sript) - записываються в body -->
+    <!-- создание картинки и путь к картинке(img) -->
+    <img src="img/html.png" alt="ошибка" width="150">
+    <script src="scripts/main.js"></script>
+    <!-- тег a(строчный) - гипер ссылка связывает разные файла -->
+    <!-- div - перход на другую строку
+    br - добавляет пробел принудительно(ставим в конец где хотим разделить)-->
+    <div><a href="tabl.html">страница 2</a></div>
+    <div><a href="вход с помощью.html">войти с помощью:</a></div>
+    <!-- вставляем ссылки по протоколу https:// переход на разные сайты -->
+    <a href="tegi.html">теги</a>
+    <div><a href="https://dzen.ru">DZEN</a></div>
+  </body>
 </html>
-
-
-
-
-
-
-
